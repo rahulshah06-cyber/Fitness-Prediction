@@ -1,0 +1,164 @@
+<html>
+<head>
+<meta charset="utf-8">
+<title>Dashboard</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+{% extends 'base.html' %}
+
+{% block title %}Dashboard — FitSight{% endblock %}
+
+{% block content %}
+<section class="py-4">
+	<div class="container">
+		<div class="d-flex justify-content-between align-items-center mb-3">
+			<div>
+				<h3 class="mb-0">Welcome, {{ user.username }}</h3>
+				<small class="text-muted">Member since {{ user.id }}</small>
+			</div>
+			<div>
+				{% if demo_mode %}
+					<span class="badge bg-warning text-dark">Demo mode</span>
+				{% endif %}
+				<a class="btn btn-outline-secondary ms-2" href="/logout">Logout</a>
+			</div>
+		</div>
+
+		{% if message %}
+			<div class="alert alert-info">{{ message }}</div>
+		{% endif %}
+
+		<div class="row g-4">
+			<div class="col-lg-5">
+				<div class="card shadow-sm p-3">
+					<h5>Input Form</h5>
+					<p class="small text-muted">Enter your latest measurements to get a fitness prediction.</p>
+					<form method="post">
+						<div class="mb-2">
+							<label class="form-label">Weight (kg)</label>
+							<input name="weight" required class="form-control" placeholder="72">
+						</div>
+						<div class="mb-2">
+							<label class="form-label">Height (cm)</label>
+							<input name="height" required class="form-control" placeholder="170">
+						</div>
+						<div class="mb-2">
+							<label class="form-label">Heart rate (bpm)</label>
+							<input name="heart_rate" required class="form-control" placeholder="72">
+						</div>
+						<div class="mb-2">
+							<label class="form-label">Steps per day</label>
+							<input name="steps_per_day" required class="form-control" placeholder="8000">
+						</div>
+						<div class="mb-3">
+							<label class="form-label">Calories burned</label>
+							<input name="calories_burned" required class="form-control" placeholder="300">
+						</div>
+						<div class="d-grid">
+							<button type="submit" class="btn btn-primary">Predict & Save</button>
+						</div>
+					</form>
+				</div>
+
+				<div class="card mt-3 shadow-sm p-3">
+					<h5>Tips for Improvement</h5>
+					<ul class="small mb-0">
+						<li>Aim for 7,000+ steps daily for better cardiovascular fitness.</li>
+						<li>Keep BMI in healthy range — small weight changes make a difference.</li>
+						<li>Monitor resting heart rate; consult a professional if unusual.</li>
+					</ul>
+				</div>
+			</div>
+
+			<div class="col-lg-7">
+				<div class="card shadow-sm p-3 mb-3">
+					<div class="d-flex justify-content-between align-items-center">
+						<h5 class="mb-0">Prediction Result</h5>
+						<small class="text-muted">Latest</small>
+					</div>
+					<div class="row align-items-center mt-4">
+						<div class="col-md-6">
+							<div class="result-card p-4 text-center">
+								{% if measurements and measurements|length > 0 %}
+									{% set latest = measurements[0] %}
+									{% if latest.predicted_label and latest.predicted_label != 'No prediction available' %}
+										<div class="result-label fs-2 fw-bold text-success mb-2">{{ latest.predicted_label }}</div>
+										<div class="small text-muted">Fitness Level</div>
+										<hr>
+										<div class="row text-center mt-3">
+											<div class="col-6">
+												<div class="small fw-bold">Confidence</div>
+												<div class="fs-5">{{ confidence_percentage }}%</div>
+											</div>
+											<div class="col-6">
+												<div class="small fw-bold">BMI</div>
+												<div class="fs-5">{{ '%.1f'|format(latest.bmi) }}</div>
+											</div>
+										</div>
+									{% else %}
+										<div class="text-muted">
+											<div class="fs-6 mb-2">⚠️ No Prediction Yet</div>
+											<div class="small">Submit measurements to see prediction</div>
+										</div>
+									{% endif %}
+								{% else %}
+									<div class="text-muted">
+										<div class="fs-6 mb-2">📊 No Data</div>
+										<div class="small">Submit your first measurement to see predictions</div>
+									</div>
+								{% endif %}
+							</div>
+						</div>
+						<div class="col-md-6 d-flex justify-content-center">
+							<!-- Canvas for donut chart -->
+							{% if measurements and measurements|length > 0 %}
+								{% set latest = measurements[0] %}
+								<canvas id="scoreChart" 
+										width="250" 
+										height="250"
+										data-label="{% if latest.predicted_label and latest.predicted_label != 'No prediction available' %}{{ latest.predicted_label }}{% else %}None{% endif %}"
+										data-confidence="{{ confidence_percentage }}"
+										data-bmi="{{ '%.1f'|format(latest.bmi) }}">
+								</canvas>
+							{% else %}
+								<div class="text-muted d-flex align-items-center justify-content-center" style="height: 250px;">
+									<div class="text-center">
+										<div class="fs-6">No Chart Yet</div>
+										<small>Submit measurements to generate chart</small>
+									</div>
+								</div>
+							{% endif %}
+						</div>
+					</div>
+				</div>
+
+				<div class="card shadow-sm p-3">
+					<h5 class="mb-0">History</h5>
+					<div class="table-responsive mt-3">
+						<table class="table table-striped small">
+							<thead>
+								<tr><th>Date</th><th>BMI</th><th>Predicted</th><th>Weight</th><th>Steps</th></tr>
+							</thead>
+							<tbody>
+								{% for m in measurements %}
+								<tr>
+									<td>{{ m.created_at }}</td>
+									<td>{{ '%.2f'|format(m.bmi) }}</td>
+									<td>{{ m.predicted_label }}</td>
+									<td>{{ m.weight }}</td>
+									<td>{{ m.steps_per_day }}</td>
+								</tr>
+								{% else %}
+								<tr><td colspan="5">No measurements yet.</td></tr>
+								{% endfor %}
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+{% endblock %}

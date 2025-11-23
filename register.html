@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Account — FitSight{% endblock %}
+
+{% block content %}
+<section class="py-5">
+	<div class="container">
+		<div class="row justify-content-center">
+			<div class="col-md-6">
+				<div class="auth-card p-4 shadow-sm">
+					<h3 class="mb-3">Create account</h3>
+					{% if error %}
+						<div class="alert alert-danger">{{ error }}</div>
+					{% endif %}
+					<form method="post">
+						<div class="mb-3">
+							<label class="form-label">Username</label>
+							<input name="username" required class="form-control" placeholder="Pick a username">
+						</div>
+						<div class="mb-3">
+							<label class="form-label">Password</label>
+							<input type="password" name="password" required class="form-control" placeholder="Choose a secure password">
+						</div>
+						<div class="row">
+							<div class="col-md-6 mb-3">
+								<label class="form-label">Age</label>
+								<input name="age" type="number" class="form-control" placeholder="Optional">
+							</div>
+							<div class="col-md-6 mb-3">
+								<label class="form-label">Gender</label>
+								<select name="gender" class="form-select">
+									<option value="">Prefer not to say</option>
+									<option>Male</option>
+									<option>Female</option>
+									<option>Other</option>
+								</select>
+							</div>
+						</div>
+						<div class="d-flex justify-content-between align-items-center">
+							<button type="submit" class="btn btn-primary">Register</button>
+							<a href="/login">Already have an account? Login</a>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+{% endblock %}

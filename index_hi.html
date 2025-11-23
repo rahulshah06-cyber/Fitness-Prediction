@@ -1,0 +1,217 @@
+{% extends 'base.html' %}
+
+{% block title %}FitSight — AI-संचालित फिटनेस भविष्यवाणी{% endblock %}
+
+{% block content %}
+
+<section class="hero py-6">
+	<div class="container">
+		<div class="row align-items-center g-5">
+			<div class="col-lg-6">
+				<div class="hero-content">
+					<h1 class="display-4 fw-bold mb-3">अपने फिटनेस स्तर को तुरंत जानें</h1>
+					<p class="lead text-muted mb-4">अपने शरीर की मापन और गतिविधि के आधार पर AI-संचालित फिटनेस भविष्यवाणी प्राप्त करें। अपने फिटनेस स्तर को समझें और बेहतर स्वास्थ्य की ओर अपनी यात्रा शुरू करें—कुछ ही सेकंड में।</p>
+					<div class="d-flex gap-3 mt-5 flex-wrap">
+						<a class="btn btn-primary btn-lg btn-cta" href="/demo">🚀 निःशुल्क शुरू करें</a>
+						<a class="btn btn-outline-secondary btn-lg" href="/register">खाता बनाएँ</a>
+					</div>
+					<p class="small text-muted mt-3">✓ क्रेडिट कार्ड की आवश्यकता नहीं • ✓ तत्काल परिणाम • ✓ पूरी तरह सुरक्षित</p>
+				</div>
+			</div>
+			<div class="col-lg-6 text-center hero-visual">
+				<div class="visual-card p-4 shadow-lg">
+					<img src="{{ url_for('assests', filename='fitness.png') }}" alt="फिटनेस भविष्यवाणी चित्रण" class="img-fluid rounded-3" style="max-width:100%; height:auto;" />
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section id="about" class="py-6 bg-light">
+	<div class="container">
+		<div class="row">
+			<div class="col-lg-10 mx-auto">
+				<h2 class="text-center fw-bold mb-5 display-6">FitSight क्या है?</h2>
+				<div class="row g-5">
+					<div class="col-md-6">
+						<div class="about-item">
+							<div class="about-icon mb-3">💪</div>
+							<h4 class="fw-bold">हम क्या करते हैं</h4>
+							<p class="text-muted">FitSight उन्नत मशीन लर्निंग का उपयोग करके आपके फिटनेस मेट्रिक्स का विश्लेषण करता है और आपके फिटनेस स्तर (कम, मध्यम, या उच्च) की भविष्यवाणी करता है। अपना वजन, ऊंचाई, हृदय गति, दैनिक कदम और कैलोरी जलाना दर्ज करें—और तत्काल, व्यक्तिगत अंतर्दृष्टि प्राप्त करें।</p>
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="about-item">
+							<div class="about-icon mb-3">👥</div>
+							<h4 class="fw-bold">इसे कौन उपयोग कर सकता है</h4>
+							<p class="text-muted">कोई भी व्यक्ति जो अपने फिटनेस स्तर को समझना चाहता है—शुरुआत से लेकर अपनी स्वास्थ्य यात्रा शुरू करने वाले से लेकर अपनी प्रगति की निगरानी करने वाले एथलीट तक। आप 18 हों या 80, FitSight आपकी जरूरतों के अनुसार ढल जाता है।</p>
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="about-item">
+							<div class="about-icon mb-3">🎯</div>
+							<h4 class="fw-bold">यह क्यों मदद करता है</h4>
+							<p class="text-muted">अनुमान लगाने या सैकड़ों खर्च करने के बजाय फिटनेस परीक्षण पर, FitSight आपको तत्काल, विज्ञान-समर्थित फिटनेस मूल्यांकन देता है। बिल्कुल जानें कि आप कहां हैं और सुधार के लिए प्रेरित हों।</p>
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="about-item">
+							<div class="about-icon mb-3">🔐</div>
+							<h4 class="fw-bold">आपकी गोपनीयता महत्वपूर्ण है</h4>
+							<p class="text-muted">आपका स्वास्थ्य डेटा आपके साथ रहता है। हम सैन्य-ग्रेड एन्क्रिप्शन का उपयोग करते हैं और कभी भी आपकी जानकारी तीसरे पक्ष के साथ साझा नहीं करते। अपने फिटनेस डेटा को नियंत्रित करें।</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section id="features" class="py-6">
+	<div class="container">
+		<h2 class="text-center fw-bold mb-5 display-6">शक्तिशाली सुविधाएँ</h2>
+		<div class="row g-4">
+			<div class="col-md-6 col-lg-4">
+				<div class="feature-card p-5 h-100 text-center">
+					<div class="feature-icon mb-3">⚡</div>
+					<h5 class="fw-bold mb-2">बिजली तेज</h5>
+					<p class="text-muted small">मिलीसेकंड में भविष्यवाणी प्राप्त करें। कोई प्रतीक्षा नहीं, कोई देरी नहीं—तत्काल प्रतिक्रिया।</p>
+				</div>
+			</div>
+			<div class="col-md-6 col-lg-4">
+				<div class="feature-card p-5 h-100 text-center">
+					<div class="feature-icon mb-3">📊</div>
+					<h5 class="fw-bold mb-2">दृश्य विश्लेषण</h5>
+					<p class="text-muted small">सुंदर डोनट चार्ट और विस्तृत ब्रेकडाउन के साथ अपने फिटनेस स्कोर देखें।</p>
+				</div>
+			</div>
+			<div class="col-md-6 col-lg-4">
+				<div class="feature-card p-5 h-100 text-center">
+					<div class="feature-icon mb-3">💡</div>
+					<h5 class="fw-bold mb-2">स्मार्ट सुझाव</h5>
+					<p class="text-muted small">आपके डेटा के आधार पर अपने फिटनेस में सुधार करने के लिए व्यक्तिगत सुझाव प्राप्त करें।</p>
+				</div>
+			</div>
+			<div class="col-md-6 col-lg-4">
+				<div class="feature-card p-5 h-100 text-center">
+					<div class="feature-icon mb-3">📱</div>
+					<h5 class="fw-bold mb-2">मोबाइल अनुकूल</h5>
+					<p class="text-muted small">किसी भी डिवाइस से FitSight एक्सेस करें—डेस्कटॉप, टैबलेट, या स्मार्टफोन।</p>
+				</div>
+			</div>
+			<div class="col-md-6 col-lg-4">
+				<div class="feature-card p-5 h-100 text-center">
+					<div class="feature-icon mb-3">📈</div>
+					<h5 class="fw-bold mb-2">प्रगति को ट्रैक करें</h5>
+					<p class="text-muted small">विस्तृत इतिहास और प्रवृत्ति विश्लेषण के साथ अपनी फिटनेस यात्रा की निगरानी करें।</p>
+				</div>
+			</div>
+			<div class="col-md-6 col-lg-4">
+				<div class="feature-card p-5 h-100 text-center">
+					<div class="feature-icon mb-3">🔒</div>
+					<h5 class="fw-bold mb-2">100% सुरक्षित</h5>
+					<p class="text-muted small">आपका डेटा एन्क्रिप्ट किया जाता है और कभी साझा नहीं किया जाता। गोपनीयता हमारी प्राथमिकता है।</p>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section id="how-it-works" class="py-6 bg-light">
+	<div class="container">
+		<h2 class="text-center fw-bold mb-5 display-6">3 चरणों में कैसे काम करता है</h2>
+		<div class="row g-5">
+			<div class="col-md-4">
+				<div class="step-card text-center">
+					<div class="step-number">1</div>
+					<h4 class="fw-bold mt-3 mb-2">अपना डेटा दर्ज करें</h4>
+					<p class="text-muted">सरल मापन इनपुट करें: वजन, ऊंचाई, हृदय गति, दैनिक कदम, और कैलोरी जलाई गई।</p>
+					<div class="step-icon mt-3">📝</div>
+				</div>
+			</div>
+			<div class="col-md-4">
+				<div class="step-card text-center">
+					<div class="step-number">2</div>
+					<h4 class="fw-bold mt-3 mb-2">एआई विश्लेषण करता है</h4>
+					<p class="text-muted">हमारा प्रशिक्षित मशीन लर्निंग मॉडल आपके डेटा को संसाधित करता है और तुरंत आपके फिटनेस स्तर की गणना करता है।</p>
+					<div class="step-icon mt-3">🤖</div>
+				</div>
+			</div>
+			<div class="col-md-4">
+				<div class="step-card text-center">
+					<div class="step-number">3</div>
+					<h4 class="fw-bold mt-3 mb-2">परिणाम प्राप्त करें</h4>
+					<p class="text-muted">अपने फिटनेस स्तर (कम/मध्यम/उच्च) को दृश्य चार्ट और व्यक्तिगत सुझावों के साथ देखें।</p>
+					<div class="step-icon mt-3">🎯</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section id="why-us" class="py-6">
+	<div class="container">
+		<h2 class="text-center fw-bold mb-5 display-6">FitSight को क्यों चुनें?</h2>
+		<div class="row g-4">
+			<div class="col-lg-6">
+				<div class="advantage-item d-flex gap-3 mb-4">
+					<div class="advantage-icon">✅</div>
+					<div>
+						<h5 class="fw-bold">साबित सटीकता</h5>
+						<p class="text-muted small">व्यापक फिटनेस डेटा पर प्रशिक्षित एक यादृच्छिक वन मशीन लर्निंग मॉडल पर बनाया गया।</p>
+					</div>
+				</div>
+				<div class="advantage-item d-flex gap-3 mb-4">
+					<div class="advantage-icon">⚡</div>
+					<div>
+						<h5 class="fw-bold">शून्य सेटअप समय</h5>
+						<p class="text-muted small">कोई ऐप्स इंस्टॉल करने की आवश्यकता नहीं, कोई जटिल सेटअप नहीं। बस पंजीकृत करें और तुरंत भविष्यवाणी शुरू करें।</p>
+					</div>
+				</div>
+				<div class="advantage-item d-flex gap-3 mb-4">
+					<div class="advantage-icon">💰</div>
+					<div>
+						<h5 class="fw-bold">पूरी तरह मुफ़्त</h5>
+						<p class="text-muted small">कोई छिपी हुई फीस नहीं, कोई प्रीमियम स्तर नहीं। सभी सुविधाओं तक पूरी पहुंच निःशुल्क।</p>
+					</div>
+				</div>
+			</div>
+			<div class="col-lg-6">
+				<div class="advantage-item d-flex gap-3 mb-4">
+					<div class="advantage-icon">🔐</div>
+					<div>
+						<h5 class="fw-bold">डेटा गोपनीयता</h5>
+						<p class="text-muted small">आपकी व्यक्तिगत स्वास्थ्य जानकारी एन्क्रिप्ट की गई है और कभी किसी के साथ बेची या साझा नहीं की जाती।</p>
+					</div>
+				</div>
+				<div class="advantage-item d-flex gap-3 mb-4">
+					<div class="advantage-icon">👁️</div>
+					<div>
+						<h5 class="fw-bold">उपयोग में आसान</h5>
+						<p class="text-muted small">सभी के लिए डिज़ाइन किया गया सरल इंटरफ़ेस। कोई तकनीकी ज्ञान आवश्यक नहीं।</p>
+					</div>
+				</div>
+				<div class="advantage-item d-flex gap-3 mb-4">
+					<div class="advantage-icon">🎓</div>
+					<div>
+						<h5 class="fw-bold">शैक्षणिक</h5>
+						<p class="text-muted small">अपने स्वास्थ्य मेट्रिक्स के बारे में जानें और वे आपके फिटनेस स्तर को कैसे प्रभावित करते हैं।</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="py-6 bg-gradient-blue text-white text-center">
+	<div class="container">
+		<h2 class="fw-bold mb-3 display-5">अपनी फिटनेस की भविष्यवाणी करने के लिए तैयार?</h2>
+		<p class="lead mb-4 opacity-90">सैकड़ों उपयोगकर्ताओं के साथ शामिल हों जो FitSight का उपयोग करके अपने फिटनेस स्तर को समझने और सुधारने के लिए कर रहे हैं।</p>
+		<div class="d-flex gap-3 justify-content-center flex-wrap">
+			<a class="btn btn-light btn-lg" href="/demo">अभी डेमो आजमाएँ</a>
+			<a class="btn btn-outline-light btn-lg" href="/register">निःशुल्क खाता बनाएँ</a>
+		</div>
+	</div>
+</section>
+
+{% endblock %}
